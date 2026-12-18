@@ -1,20 +1,23 @@
+from unittest import result
+
 import streamlit as st
-# x = st.radio('Are You a Student',
-#             options={"Yes", "No"})
-#
-# if x == "Yes":
-#     st.write("Student")
-# else:
-#     st.write("Not Student")
-st.title("Loan Aprooval Application")
 
-name = st.text_input("Enter your name")
-age = st.number_input("Enter a Age")
+st.title("Simple Calculator")
 
-st.write(name)
-if age < 18:
-    st.write("Not Eligible")
-else:
-    st.write("Eligible")
+num1 = st.number_input("Enter first number")
+num2 = st.number_input("Enter second number")
 
-st.button('Check')
+operation = st.selectbox("Select operation",
+                         ["Add", "Subtract" , "Multiply", "Divide"])
+result = None
+if st.button("Calculate"):
+    if operation == "Add":
+        result = num1 + num2
+    elif operation == "Subtract":
+        result = num1 - num2
+    elif operation == "Multiply":
+        result = num1 * num2
+    elif operation == "Divide":
+        result = num1 / num2
+
+st.write(result)
